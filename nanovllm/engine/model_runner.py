@@ -19,8 +19,8 @@ class ModelRunner:
         hf_config = config.hf_config
         self.block_size = config.kvcache_block_size
         self.enforce_eager = config.enforce_eager
-        self.world_size = config.tensor_parallel_size
-        self.rank = rank
+        self.world_size = config.tensor_parallel_size # 同一个模型有多少张卡在跑
+        self.rank = rank # 当前显卡的编号
         self.event = event
 
         dist.init_process_group("nccl", "tcp://localhost:2333", world_size=self.world_size, rank=rank)

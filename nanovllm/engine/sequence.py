@@ -60,6 +60,8 @@ class Sequence:
     def last_block_num_tokens(self):
         return self.num_tokens - (self.num_blocks - 1) * self.block_size
 
+    # 这个函数的返回值是当前sequence分配的某个block对应的tokenids
+    # 具体的实现就是算出来某个block要对应的tokenIds 然后在数组中取这部分返回
     def block(self, i):
         assert 0 <= i < self.num_blocks
         return self.token_ids[i*self.block_size: (i+1)*self.block_size]
